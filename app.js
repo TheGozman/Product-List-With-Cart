@@ -272,7 +272,8 @@ newOrder.addEventListener("click", () => {
       img.style.border = "none";
       const btn = img.parentElement.nextElementSibling;
       const secondBtn = img.parentElement.parentElement.children[2];
-        
+
+      secondBtn.querySelector(`p`).textContent = 1;
       btn.style.willChange = "transform";
       secondBtn.style.willChange = "transform";
 
@@ -283,3 +284,4 @@ newOrder.addEventListener("click", () => {
     });
   });
 });
+
