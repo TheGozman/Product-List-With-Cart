@@ -258,7 +258,8 @@ confirmButton.addEventListener(`click`, () => {
 
 newOrder.addEventListener("click", () => {
     removeConfirmedItems();
-    
+
+    // Small delay to allow repaint after hiding the modal
     requestAnimationFrame(() => {
         const listItem = document.querySelectorAll("li");
         const cartNum = document.querySelector(".cart__des--num");
@@ -269,28 +270,27 @@ newOrder.addEventListener("click", () => {
 
         const allImages = document.querySelectorAll(".dessert");
         allImages.forEach(img => {
-            const imgStyle = window.getComputedStyle(img);
-            if (imgStyle.borderWidth === `2px`) {
-                img.style.border = "none";
-                const btn = img.parentElement.nextElementSibling;
-                const secondBtn = img.parentElement.parentElement.children[2];
+            img.style.border = "none";
+            const btn = img.parentElement.nextElementSibling;
+            const secondBtn = img.parentElement.parentElement.children[2];
 
-                btn.style.willChange = "transform";
-                secondBtn.style.willChange = "transform";
+            secondBtn.querySelector(`p`).textContent = 1;
+            btn.style.willChange = "transform";
+            secondBtn.style.willChange = "transform";
 
-                requestAnimationFrame(() => {
-                    btn.style.transform = "rotateX(0deg) translateX(-50%)";
-                    secondBtn.style.transform = "rotateX(-90deg) translateX(-50%)";
-                    
-                    setTimeout(() => {
-                        const qtyText = secondBtn.querySelector(`p`);
-                        if (qtyText) qtyText.textContent = 1;
-                    }, 50);
-                });
-            }
+            requestAnimationFrame(() => {
+                btn.style.transform = "rotateX(0deg) translateX(-50%)";
+                secondBtn.style.transform = "rotateX(-90deg) translateX(-50%)";
+
+                setTimeout(() => {
+                    const qtyText = secondBtn.querySelector(`p`);
+                    if (qtyText) qtyText.textContent = 1;
+                }, 50);
+            });
         });
     });
 });
+
 
 
 
