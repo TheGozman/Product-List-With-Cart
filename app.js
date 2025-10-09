@@ -279,17 +279,21 @@ newOrder.addEventListener("click", () => {
             secondBtn.style.willChange = "transform";
 
             requestAnimationFrame(() => {
+                void btn.offsetHeight;
+                void secondBtn.offsetHeight;
+            
                 btn.style.transform = "rotateX(0deg) translateX(-50%)";
                 secondBtn.style.transform = "rotateX(-90deg) translateX(-50%)";
-
+            
                 setTimeout(() => {
-                    const qtyText = secondBtn.querySelector(`p`);
+                    const qtyText = secondBtn.querySelector("p");
                     if (qtyText) qtyText.textContent = 1;
                 }, 50);
             });
         });
     });
 });
+
 
 
 
