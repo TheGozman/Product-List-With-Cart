@@ -256,28 +256,30 @@ confirmButton.addEventListener(`click`, () => {
     displayConfirmedItems();
 })
 
-newOrder.addEventListener(`click`, () => {
-    removeConfirmedItems();
-    const listItem = document.querySelectorAll(`li`);
-    const cartNum = document.querySelector(`.cart__des--num`);
+newOrder.addEventListener("click", () => {
+  removeConfirmedItems();
+
+  requestAnimationFrame(() => {
+    const listItem = document.querySelectorAll("li");
+    const cartNum = document.querySelector(".cart__des--num");
     cartNum.textContent = 0;
     footerPrice.textContent = `$${0.00}`;
-    listItem.forEach(item => {
-        item.remove();
-    })
+    listItem.forEach(item => item.remove());
     cartHide();
-    const allImages = document.querySelectorAll(`.dessert`);
 
+    const allImages = document.querySelectorAll(".dessert");
     allImages.forEach(img => {
-        // const computedStyle = window.getComputedStyle(img);
-        // if (computedStyle.borderWidth === `2px`) {
+      img.style.border = "none";
+      const btn = img.parentElement.nextElementSibling;
+      const secondBtn = img.parentElement.parentElement.children[2];
+        
+      btn.style.willChange = "transform";
+      secondBtn.style.willChange = "transform";
 
-        // }
-        img.style.border = `none`;
-        const btn = img.parentElement.nextElementSibling;
-        const secondBtn = img.parentElement.parentElement.children[2];
-        btn.style.transform = `rotateX(0deg) translateX(-50%)`;
-        secondBtn.style.transform = `rotateX(-90deg) translateX(-50%)`;
-
-    })
+      requestAnimationFrame(() => {
+        btn.style.transform = "rotateX(0deg) translateX(-50%)";
+        secondBtn.style.transform = "rotateX(-90deg) translateX(-50%)";
+      });
+    });
+  });
 });
