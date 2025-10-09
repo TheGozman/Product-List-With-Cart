@@ -257,31 +257,40 @@ confirmButton.addEventListener(`click`, () => {
 })
 
 newOrder.addEventListener("click", () => {
-  removeConfirmedItems();
+    removeConfirmedItems();
+    
+    requestAnimationFrame(() => {
+        const listItem = document.querySelectorAll("li");
+        const cartNum = document.querySelector(".cart__des--num");
+        cartNum.textContent = 0;
+        footerPrice.textContent = `$${0.00}`;
+        listItem.forEach(item => item.remove());
+        cartHide();
 
-  requestAnimationFrame(() => {
-    const listItem = document.querySelectorAll("li");
-    const cartNum = document.querySelector(".cart__des--num");
-    cartNum.textContent = 0;
-    footerPrice.textContent = `$${0.00}`;
-    listItem.forEach(item => item.remove());
-    cartHide();
+        const allImages = document.querySelectorAll(".dessert");
+        allImages.forEach(img => {
+            const imgStyle = window.getComputedStyle(img);
+            if (imgStyle.borderWidth === `2px`) {
+                img.style.border = "none";
+                const btn = img.parentElement.nextElementSibling;
+                const secondBtn = img.parentElement.parentElement.children[2];
 
-    const allImages = document.querySelectorAll(".dessert");
-    allImages.forEach(img => {
-      img.style.border = "none";
-      const btn = img.parentElement.nextElementSibling;
-      const secondBtn = img.parentElement.parentElement.children[2];
+                secondBtn.querySelector(`p`).textContent = 1;
+                btn.style.willChange = "transform";
+                secondBtn.style.willChange = "transform";
 
-      secondBtn.querySelector(`p`).textContent = 1;
-      btn.style.willChange = "transform";
-      secondBtn.style.willChange = "transform";
-
-      requestAnimationFrame(() => {
-        btn.style.transform = "rotateX(0deg) translateX(-50%)";
-        secondBtn.style.transform = "rotateX(-90deg) translateX(-50%)";
-      });
+                requestAnimationFrame(() => {
+                    btn.style.transform = "rotateX(0deg) translateX(-50%)";
+                    secondBtn.style.transform = "rotateX(-90deg) translateX(-50%)";
+                    
+                    setTimeout(() => {
+                        const qtyText = secondBtn.querySelector(`p`);
+                        if (qtyText) qtyText.textContent = 1;
+                    }, 50);
+                });
+            }
+        });
     });
-  });
 });
+
 
