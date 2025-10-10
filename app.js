@@ -146,7 +146,7 @@ decrementIcons.forEach(decrementIcon => {
             })
         }
 
-        updateCartItems();
+        requestAnimationFrame(updateCartItems());
     })
 })
 
@@ -183,7 +183,7 @@ incrementIcons.forEach(incrementIcon => {
             }
         })
 
-        updateCartItems();
+        requestAnimationFrame(updateCartItems());
     })
 })
 
@@ -293,6 +293,7 @@ newOrder.addEventListener("click", () => {
         });
     });
 });
+
 
 
 
