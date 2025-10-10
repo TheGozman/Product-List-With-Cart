@@ -28,7 +28,7 @@ const updateCartItems = () => {
     const qtys = [];
     const totals = [];
     allQty.forEach(qty => {
-        qtys.push(parseFloat(qty.textContent.split(``)[0]));
+        qtys.push(parseFloat(qty.textContent));
     })
 
     allTotals.forEach(total => {
@@ -293,6 +293,7 @@ newOrder.addEventListener("click", () => {
         });
     });
 });
+
 
 
 
